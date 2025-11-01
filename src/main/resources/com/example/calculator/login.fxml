@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<VBox alignment="CENTER" spacing="20" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1"
+        fx:controller="com.example.calculator.LoginController">
+    <padding>
+        <Insets top="40" right="40" bottom="40" left="40"/>
+    </padding>
+
+    <Label text="Авторизация" style="-fx-font-size: 24px; -fx-font-weight: bold;">
+        <padding>
+            <Insets bottom="20"/>
+        </padding>
+    </Label>
+
+    <!-- Форма ввода -->
+    <GridPane hgap="10" vgap="15">
+        <columnConstraints>
+            <ColumnConstraints hgrow="NEVER" minWidth="80"/>
+            <ColumnConstraints hgrow="ALWAYS" minWidth="200"/>
+        </columnConstraints>
+
+        <!-- Поле логина -->
+        <Label text="Логин:" GridPane.rowIndex="0" GridPane.columnIndex="0"
+               style="-fx-font-size: 14px;"/>
+        <TextField fx:id="usernameField" promptText="Введите ваш логин"
+                   GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <!-- Поле пароля -->
+        <Label text="Пароль:" GridPane.rowIndex="1" GridPane.columnIndex="0"
+               style="-fx-font-size: 14px;"/>
+        <PasswordField fx:id="passwordField" promptText="Введите ваш пароль"
+                       GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <!-- Кнопки -->
+    <HBox spacing="20" alignment="CENTER">
+        <Label fx:id="welcomeText"/>
+        <Button text="Войти" fx:id="loginButton" onAction="#onLoginButtonClick"
+                style="-fx-font-size: 14px; -fx-pref-width: 100px;"
+                defaultButton="true"/>
+        <Button text="Очистить" fx:id="clearButton"
+                style="-fx-font-size: 14px; -fx-pref-width: 100px;"
+                cancelButton="true"/>
+    </HBox>
+
+    <!-- Ссылка на регистрацию -->
+    <HBox alignment="CENTER">
+        <Label text="Нет аккаунта?" style="-fx-font-size: 12px;"/>
+        <Button text="Зарегистрироваться" onAction="#switchToRegister" fx:id="registerButton"
+                style="-fx-font-size: 12px; -fx-background-color: transparent; -fx-text-fill: blue; -fx-underline: true;"/>
+    </HBox>
+
+    <!-- Область для сообщений об ошибках -->
+    <Label fx:id="errorLabel" style="-fx-text-fill: red; -fx-font-size: 12px;"
+           visible="false" maxWidth="300" wrapText="true"/>
+</VBox>

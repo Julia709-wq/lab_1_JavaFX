@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+
+<VBox alignment="CENTER" spacing="20" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.calculator.OhmsCalculatorController">
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <Label text="Калькулятор Ома" style="-fx-font-size: 24px; -fx-font-weight: bold;">
+        <padding>
+            <Insets bottom="20"/>
+        </padding>
+    </Label>
+
+    <VBox fx:id="choiceContainer" alignment="CENTER" spacing="15">
+        <Label text="Что Вы хотите рассчитать?" style="-fx-font-size: 16px;"/>
+        <HBox spacing="20" alignment="CENTER">
+            <Button text="Ток (I)" onAction="#calculateCurrent"
+                style="-fx-pref-width: 100px; -fx-font-size: 14px;"/>
+            <Button text="Напряжение (V)" onAction="#calculateVoltage"
+                    style="-fx-pref-width: 100px; -fx-font-size: 14px;"/>
+            <Button text="Сопротивление (R)" onAction="#calculateResistance"
+                    style="-fx-pref-width: 100px; -fx-font-size: 14px;"/>
+        </HBox>
+        <VBox alignment="CENTER">
+            <Button text="Назад" fx:id="BackButton" onAction="#onBackButtonClick"
+                    style="-fx-font-size: 14px; -fx-pref-width: 100px;"
+                    cancelButton="true"/>
+        </VBox>
+    </VBox>
+
+    <VBox fx:id="formContainer" alignment="CENTER" spacing="15"/>
+
+</VBox>
+
+
